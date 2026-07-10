@@ -12,6 +12,17 @@
   --font-mono: var(--font-geist-mono);
 }
 
+@theme {
+  /* Curseur de terminal clignotant — utiliser avec motion-safe: */
+  --animate-blink: blink 1.1s step-end infinite;
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -23,4 +34,79 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  /* Scroll natif sous lg : on absorbe les translations horizontales des
+     animations d'entrée (GSAP x:-40…) sans jamais offrir de scroll latéral. */
+  overflow-x: hidden;
+}
+
+/* --- Micro-interactions (CSS explicite : les utilitaires translate/shadow
+       de Tailwind reposent sur des chaînes de variables fragiles) --- */
+
+/* Fenêtres terminal : léger soulèvement au survol */
+.hover-lift {
+  transition:
+    translate 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+.hover-lift:hover {
+  box-shadow: 0 12px 32px -16px rgb(0 0 0 / 0.25);
+}
+
+/* Chevrons et flèches qui se décalent au survol du lien/bouton parent */
+.nudge {
+  display: inline-block;
+  transition: translate 200ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hover-lift:hover {
+    translate: 0 -2px;
+  }
+  a:hover .nudge-r,
+  button:hover:not(:disabled) .nudge-r {
+    translate: 2px 0;
+  }
+  a:hover .nudge-l,
+  button:hover:not(:disabled) .nudge-l {
+    translate: -2px 0;
+  }
+  a:hover .nudge-ur,
+  button:hover:not(:disabled) .nudge-ur {
+    translate: 2px -2px;
+  }
+}
+
+/* --- Transitions de page (View Transitions API) -------------------------
+   Le flag experimental.viewTransition enveloppe les navigations dans
+   document.startViewTransition. La vignette d'un projet (view-transition-name
+   posé en inline dans lab.tsx et project-view.tsx) se transforme
+   automatiquement en image d'en-tête de la page projet : le navigateur
+   interpole taille et position des deux éléments qui partagent le même nom,
+   sans CSS supplémentaire. Le reste de la page fait un crossfade. */
+
+/* Crossfade de la racine, un peu plus lent/doux que le défaut. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* La navbar est un point d'ancrage fixe : elle ne doit pas participer au
+   crossfade, sinon elle scintille pendant la transition. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(root) {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
 }
