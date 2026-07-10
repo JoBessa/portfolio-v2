@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1016"/>
+      <stop offset="1" stop-color="#101a28"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10b981" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#ffffff" fill-opacity="0.04"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="480" fill="url(#bg)"/>
+  <rect width="800" height="480" fill="url(#dots)"/>
+  <circle cx="660" cy="60" r="230" fill="#10b981" fill-opacity="0.05"/>
+
+  <!-- fenêtre applicative -->
+  <rect x="60" y="48" width="680" height="388" rx="14" fill="#0d131d" stroke="#22304a" stroke-width="1.5"/>
+  <circle cx="89" cy="76" r="5" fill="#f87171"/>
+  <circle cx="108" cy="76" r="5" fill="#fbbf24"/>
+  <circle cx="127" cy="76" r="5" fill="#34d399"/>
+  <text x="150" y="81" font-size="13" fill="#64748b">émetteurs · portefeuilles · données financières</text>
+  <line x1="60" y1="94" x2="740" y2="94" stroke="#1c2740"/>
+
+  <!-- barre de filtres : badges + recherche -->
+  <g font-size="12">
+    <rect x="84" y="112" width="150" height="26" rx="13" fill="#141c2b" stroke="#22304a"/>
+    <text x="100" y="129" fill="#64748b">🔎 rechercher…</text>
+    <rect x="246" y="112" width="86" height="26" rx="13" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="260" y="129" fill="#34d399">ESG ×</text>
+    <rect x="342" y="112" width="104" height="26" rx="13" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="356" y="129" fill="#34d399">Ethica ×</text>
+    <rect x="456" y="112" width="74" height="26" rx="13" fill="#141c2b"/>
+    <text x="470" y="129" fill="#94a3b8">Secteur</text>
+    <text x="620" y="129" fill="#475569">2 143 lignes</text>
+  </g>
+
+  <!-- table de données -->
+  <g font-size="12">
+    <!-- header -->
+    <rect x="84" y="152" width="420" height="26" rx="5" fill="#141c2b"/>
+    <text x="98" y="169" fill="#64748b">Émetteur</text>
+    <text x="268" y="169" fill="#64748b">Note</text>
+    <text x="338" y="169" fill="#64748b">Poids</text>
+    <text x="420" y="169" fill="#64748b">Var.</text>
+    <!-- rows -->
+    <g>
+      <rect x="84" y="184" width="420" height="24" rx="4" fill="#101724"/>
+      <text x="98" y="200" fill="#e2e8f0">Alpha Corp</text>
+      <text x="268" y="200" fill="#34d399">A+</text>
+      <text x="338" y="200" fill="#94a3b8">12.4%</text>
+      <text x="420" y="200" fill="#34d399">▲ 2.1</text>
+    </g>
+    <g>
+      <rect x="84" y="212" width="420" height="24" rx="4" fill="#0f1622"/>
+      <text x="98" y="228" fill="#e2e8f0">Béta Industries</text>
+      <text x="268" y="228" fill="#fbbf24">B</text>
+      <text x="338" y="228" fill="#94a3b8">8.7%</text>
+      <text x="420" y="228" fill="#f87171">▼ 0.6</text>
+    </g>
+    <g>
+      <rect x="84" y="240" width="420" height="24" rx="4" fill="#101724"/>
+      <text x="98" y="256" fill="#e2e8f0">Gamma Energy</text>
+      <text x="268" y="256" fill="#34d399">A</text>
+      <text x="338" y="256" fill="#94a3b8">15.2%</text>
+      <text x="420" y="256" fill="#34d399">▲ 3.4</text>
+    </g>
+    <g>
+      <rect x="84" y="268" width="420" height="24" rx="4" fill="#0f1622"/>
+      <text x="98" y="284" fill="#e2e8f0">Delta Holding</text>
+      <text x="268" y="284" fill="#94a3b8">BBB</text>
+      <text x="338" y="284" fill="#94a3b8">6.1%</text>
+      <text x="420" y="284" fill="#34d399">▲ 0.9</text>
+    </g>
+    <g opacity="0.55">
+      <rect x="84" y="296" width="420" height="24" rx="4" fill="#101724"/>
+      <text x="98" y="312" fill="#94a3b8">Epsilon Group</text>
+      <text x="268" y="312" fill="#94a3b8">BB</text>
+      <text x="338" y="312" fill="#94a3b8">4.8%</text>
+      <text x="420" y="312" fill="#f87171">▼ 1.2</text>
+    </g>
+    <g opacity="0.28">
+      <rect x="84" y="324" width="420" height="24" rx="4" fill="#0f1622"/>
+      <text x="98" y="340" fill="#94a3b8">Zeta Partners</text>
+    </g>
+    <!-- pagination -->
+    <text x="84" y="372" fill="#475569">◄ 1 · 2 · 3 … 108 ►</text>
+  </g>
+
+  <!-- panneau ApexChart -->
+  <g>
+    <rect x="524" y="152" width="192" height="196" rx="8" fill="#101724" stroke="#22304a"/>
+    <text x="542" y="176" font-size="12" fill="#64748b">Portefeuille — perf.</text>
+    <line x1="542" y1="240" x2="698" y2="240" stroke="#1a2333"/>
+    <line x1="542" y1="290" x2="698" y2="290" stroke="#1a2333"/>
+    <path d="M542 300 L560 288 L580 292 L600 270 L620 276 L640 250 L660 258 L680 232 L698 240 L698 320 L542 320 Z" fill="url(#area)"/>
+    <path d="M542 300 L560 288 L580 292 L600 270 L620 276 L640 250 L660 258 L680 232 L698 240" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="698" cy="240" r="4" fill="#34d399"/>
+    <text x="542" y="340" font-size="18" fill="#e2e8f0">+14.8%</text>
+  </g>
+
+  <!-- barre de statut -->
+  <circle cx="96" cy="410" r="4" fill="#34d399"/>
+  <text x="110" y="415" font-size="12" fill="#64748b">Next.js 15 · JWT refresh actif · backend PHP</text>
+</svg>
