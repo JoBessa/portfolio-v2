@@ -42,8 +42,8 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    slug: "ethifinance-platform",
-    name: "ethifinance",
+    slug: "front-esg-ratings",
+    name: "front-esg-ratings",
     year: "2025",
     stack: ["Next.js 15", "TypeScript", "Tailwind", "PHP", "Docker"],
     links: {},
@@ -59,9 +59,9 @@ export const PROJECTS: Project[] = [
         thumbnailAlt:
           "Tableau de bord financier : table de données paginée, badges de filtres et graphique ApexCharts.",
         summary: [
-          "Application web de gestion d'émetteurs, de portefeuilles et de données financières développée chez EthiFinance. Le frontend Next.js 15 (App Router) consomme un backend PHP existant via une couche d'authentification JWT.",
+          "Front.ethifinance.com : application web de gestion d'émetteurs, de portefeuilles et de données financières développée chez EthiFinance. Le frontend Next.js 15 (App Router) consomme un backend PHP existant via une couche d'authentification JWT.",
           "La contrainte structurante : le backend PHP n'était pas modifiable. Toutes les optimisations — pagination, mémoïsation, tri et filtrage de gros volumes — devaient être pensées côté frontend, en s'appuyant sur les Server Components et un state client maîtrisé avec Zustand.",
-          "L'interface gère des tableaux de plus de 2 000 lignes avec filtres avancés (sélections multiples, badges, tri, recherche), des visualisations ApexCharts, et une authentification robuste : rafraîchissement automatique des JWT et gestion des cookies serveur.",
+          "L'interface gère des tableaux de plus de 2 000 lignes avec filtres avancés (sélections multiples, badges, tri, recherche), des visualisations ApexCharts, et une authentification robuste : rafraîchissement automatique des JWT et gestion des cookies serveur. Le tout opère dans le cadre de la plateforme ESG Ratings EthiFinance (conditions d'utilisation publiées sur le front).",
         ],
         metrics: [
           { value: "2 000+", label: "lignes par vue, filtrées & triées" },
@@ -95,9 +95,9 @@ export const PROJECTS: Project[] = [
         thumbnailAlt:
           "Financial dashboard: paginated data table, filter badges and an ApexCharts graph.",
         summary: [
-          "A web application to manage issuers, portfolios and financial data, built at EthiFinance. The Next.js 15 (App Router) frontend consumes an existing PHP backend through a JWT authentication layer.",
+          "Front.ethifinance.com: a web application to manage issuers, portfolios and financial data, built at EthiFinance. The Next.js 15 (App Router) frontend consumes an existing PHP backend through a JWT authentication layer.",
           "The defining constraint: the PHP backend could not be modified. Every optimization — pagination, memoization, sorting and filtering of large volumes — had to be designed on the frontend, leaning on Server Components and tightly controlled client state with Zustand.",
-          "The interface handles tables of 2,000+ rows with advanced filters (multi-select, badges, sorting, search), ApexCharts visualizations, and robust authentication: automatic JWT refresh and server-side cookie handling.",
+          "The interface handles tables of 2,000+ rows with advanced filters (multi-select, badges, sorting, search), ApexCharts visualizations, and robust authentication: automatic JWT refresh and server-side cookie handling. It all operates within EthiFinance's ESG Ratings platform (terms of use published on the frontend).",
         ],
         metrics: [
           { value: "2,000+", label: "rows per view, filtered & sorted" },
@@ -143,9 +143,9 @@ export const PROJECTS: Project[] = [
         thumbnailAlt:
           "Pipeline CI/CD : étapes build → test → deploy, images Docker et environnements test/préprod/prod.",
         summary: [
-          "Infrastructure de déploiement standardisée pour plusieurs applications, construite autour de GitLab CI/CD. L'objectif : industrialiser des déploiements reproductibles sur plusieurs environnements et serveurs.",
-          "Les pipelines couvrent test, préprod et production, avec des déploiements en production protégés et déclenchés uniquement par des tags Git. Les variables s'adaptent dynamiquement au serveur cible (ESG, Ethica…).",
-          "Les images Docker sont construites de façon réutilisable avec BuildKit, et le cache est optimisé pour réduire fortement les temps de build. Le projet mêle sécurité, automatisation et performance des pipelines.",
+          "Infrastructure de déploiement standardisée pour plusieurs applications, construite autour de GitLab CI/CD. L'objectif : passer de déploiements manuels (ssh, git clone, reload Apache) à des pipelines reproductibles et déclenchés uniquement via l'interface GitLab.",
+          "Chaque application a été dockerisée pour unifier les déploiements, dans un contexte où le CTO ne souhaitait pas introduire Kubernetes / K3s (surcoût de gestion non justifié, pas de besoin de zero-downtime). Les pipelines couvrent test, préprod et production, avec des déploiements prod protégés déclenchés par tags Git.",
+          "L'infrastructure est passée d'un serveur de production unique (MySQL local, tout en dur) à une architecture AWS : séparation des données par VPC, bases RDS pour la haute disponibilité et la résilience. Les jobs intègrent tests, lint et scans de sécurité pour fiabiliser les livraisons.",
         ],
         metrics: [
           { value: "3 envs", label: "test · préprod · production" },
@@ -156,6 +156,10 @@ export const PROJECTS: Project[] = [
           {
             tag: "OPS",
             text: "Pipelines multi-environnements (test, préprod, prod) standardisés et reproductibles.",
+          },
+          {
+            tag: "INFRA",
+            text: "Migration d'un serveur unique (Apache + MySQL local) vers une infra AWS : VPC segmentés et RDS hautement disponibles.",
           },
           {
             tag: "SECU",
@@ -180,9 +184,9 @@ export const PROJECTS: Project[] = [
         thumbnailAlt:
           "CI/CD pipeline: build → test → deploy stages, Docker images and test/staging/prod environments.",
         summary: [
-          "A standardized deployment infrastructure for several applications, built around GitLab CI/CD. The goal: industrialize reproducible deployments across multiple environments and servers.",
-          "The pipelines cover test, staging and production, with production deployments protected and triggered only by Git tags. Variables adapt dynamically to the target server (ESG, Ethica…).",
-          "Docker images are built in a reusable way with BuildKit, and caching is optimized to dramatically cut build times. The project blends security, automation and pipeline performance.",
+          "A standardized deployment infrastructure for several applications, built around GitLab CI/CD. The goal: move from manual deployments (ssh, git clone, Apache reload) to reproducible pipelines triggered solely through the GitLab interface.",
+          "Each application was dockerized to unify deployments, in a context where the CTO did not want to bring in Kubernetes / K3s (unjustified management overhead, no zero-downtime requirement). The pipelines cover test, staging and production, with protected prod deployments triggered by Git tags.",
+          "The infrastructure moved from a single production server (local MySQL, everything hard-wired) to an AWS architecture: data separated by VPC, RDS databases for high availability and resilience. Jobs run tests, linting and security scans to make releases more reliable.",
         ],
         metrics: [
           { value: "3 envs", label: "test · staging · production" },
@@ -193,6 +197,10 @@ export const PROJECTS: Project[] = [
           {
             tag: "OPS",
             text: "Standardized, reproducible multi-environment pipelines (test, staging, prod).",
+          },
+          {
+            tag: "INFRA",
+            text: "Migration from a single server (Apache + local MySQL) to an AWS setup: segmented VPCs and highly available RDS databases.",
           },
           {
             tag: "SECU",
@@ -216,7 +224,7 @@ export const PROJECTS: Project[] = [
     year: "2025",
     stack: ["Rust", "Next.js", "TypeScript", "Monte-Carlo"],
     links: {},
-    wide: true,
+    wide: false,
     thumbnail: "/projects/mythic-pulse.svg",
     content: {
       fr: {
@@ -229,7 +237,8 @@ export const PROJECTS: Project[] = [
           "Simulateur de DPS : distribution de dégâts, comparaison de builds et compteur d'itérations Monte-Carlo.",
         summary: [
           "Plateforme de simulation de DPS (Damage Per Second) : comparer et optimiser des builds de personnages via des simulations probabilistes. Un projet personnel qui mêle web moderne et calcul haute performance.",
-          "Le moteur de calcul est écrit en Rust et exécute des simulations Monte-Carlo — des milliers, voire des millions de combats — en gérant de nombreuses variables aléatoires : coups critiques, procs, buffs, rotations.",
+          "Concrètement, l'outil sert de raidbot pour les guildes : il permet de simuler le DPS de chaque membre du raid, d'intégrer les buffs de raid et de déterminer si un boss est tombable, avec une estimation du pourcentage de vie restant.",
+          "Le moteur de calcul est écrit en Rust et exécute des simulations Monte-Carlo — des milliers, voire des millions de combats — en gérant de nombreuses variables aléatoires : coups critiques, procs, buffs, rotations. Chaque joueur peut lancer ses simulations gratuitement côté client.",
           "Le frontend Next.js/React communique avec ce moteur via une API et offre une interface réactive pour visualiser et comparer les résultats. L'enjeu : des simulations quasi instantanées malgré un très grand nombre d'itérations.",
         ],
         metrics: [
@@ -266,7 +275,8 @@ export const PROJECTS: Project[] = [
           "DPS simulator: damage distribution, build comparison and a Monte-Carlo iteration counter.",
         summary: [
           "A DPS (Damage Per Second) simulation platform: compare and optimize character builds through probabilistic simulation. A personal project blending modern web and high-performance computing.",
-          "The compute engine is written in Rust and runs Monte-Carlo simulations — thousands, even millions of fights — handling many random variables: critical hits, procs, buffs, rotations.",
+          "In practice, the tool acts as a raidbot for guilds: it simulates the DPS of each raid member, factors in raid buffs, and determines whether a boss is killable, with an estimate of the remaining health percentage.",
+          "The compute engine is written in Rust and runs Monte-Carlo simulations — thousands, even millions of fights — handling many random variables: critical hits, procs, buffs, rotations. Each player can run their own simulations for free, client-side.",
           "The Next.js/React frontend talks to that engine through an API and offers a reactive interface to visualize and compare results. The challenge: near-instant simulations despite a very high iteration count.",
         ],
         metrics: [
@@ -301,7 +311,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     stack: ["Next.js", "GSAP", "Tailwind"],
     links: { github: "https://github.com/jbessa/portfolio" },
-    wide: false,
+    wide: true,
     thumbnail: "/projects/portfolio-v2.svg",
     content: {
       fr: {
