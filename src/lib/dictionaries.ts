@@ -23,8 +23,14 @@ export type Dictionary = {
   parcours: {
     title: string;
     permanent: string;
-    services: { role: string; period: string }[];
-    logs: { tag: string; text: string }[];
+    /** Mot « expériences/experiences » utilisé dans le chemin du terminal. */
+    experiences: string;
+    services: {
+      role: string;
+      period: string;
+      /** Faits marquants propres à ce poste, affichés dans le terminal. */
+      logs: { tag: string; text: string }[];
+    }[];
   };
   projects: {
     title: string;
@@ -75,7 +81,7 @@ const fr: Dictionary = {
     sub: "Développeur fullstack & DevOps — j'automatise l'infrastructure qui fait tourner le web, et je construis les interfaces qui le rendent agréable.",
     details: [
       "infra : linux · docker · ci/cd · reverse proxy",
-      "produit : typescript · react/next.js · node · go",
+      "produit : typescript · react/next.js · node · rust",
     ],
     status: "statut : en poste — ouvert aux opportunités cdi",
     scroll: "scroll to execute",
@@ -83,32 +89,51 @@ const fr: Dictionary = {
   parcours: {
     title: "Parcours",
     permanent: "cdi",
+    experiences: "expériences",
     services: [
       {
-        role: "Administrateur Système / Dev Fullstack",
+        role: "Dev Fullstack / DevOps",
         period: "2023 → aujourd'hui",
+        logs: [
+          {
+            tag: "ARCHI",
+            text: "Refactoring d'un monolithe vers des composants découplés.",
+          },
+          {
+            tag: "PERF",
+            text: "Mise en place de reverse proxies & automatisation des pipelines CI/CD.",
+          },
+          {
+            tag: "DATA",
+            text: "Conception d'un moteur d'anonymisation haute performance pour la conformité RGPD.",
+          },
+          {
+            tag: "OPS",
+            text: "Administration et supervision d'un parc de serveurs Linux.",
+          },
+        ],
       },
       {
-        role: "Développeur web fullstack — projets & missions",
+        role: "Dev Fullstack",
         period: "2021 → 2023",
-      },
-    ],
-    logs: [
-      {
-        tag: "ARCHI",
-        text: "Refactoring d'un monolithe vers des composants découplés.",
-      },
-      {
-        tag: "PERF",
-        text: "Mise en place de reverse proxies & automatisation des pipelines CI/CD.",
-      },
-      {
-        tag: "DATA",
-        text: "Conception d'un moteur d'anonymisation haute performance pour la conformité RGPD.",
-      },
-      {
-        tag: "OPS",
-        text: "Administration et supervision d'un parc de serveurs Linux.",
+        logs: [
+          {
+            tag: "FEAT",
+            text: "Développement de fonctionnalités fullstack sur des applications web métier.",
+          },
+          {
+            tag: "UI",
+            text: "Intégration d'interfaces réactives et de composants réutilisables.",
+          },
+          {
+            tag: "API",
+            text: "Conception et consommation d'APIs REST, côté front comme back.",
+          },
+          {
+            tag: "DATA",
+            text: "Modélisation et requêtage de bases de données relationnelles.",
+          },
+        ],
       },
     ],
   },
@@ -161,7 +186,7 @@ const en: Dictionary = {
     sub: "Fullstack & DevOps engineer — I automate the infrastructure that keeps the web running, and build the interfaces that make it enjoyable.",
     details: [
       "infra: linux · docker · ci/cd · reverse proxy",
-      "product: typescript · react/next.js · node · go",
+      "product: typescript · react/next.js · node · rust",
     ],
     status: "status: employed — open to permanent opportunities",
     scroll: "scroll to execute",
@@ -169,32 +194,51 @@ const en: Dictionary = {
   parcours: {
     title: "Experience",
     permanent: "permanent",
+    experiences: "experiences",
     services: [
       {
-        role: "System Administrator / Fullstack Developer",
+        role: "Fullstack Developer / DevOps",
         period: "2023 → today",
+        logs: [
+          {
+            tag: "ARCHI",
+            text: "Refactored a monolith into decoupled components.",
+          },
+          {
+            tag: "PERF",
+            text: "Set up reverse proxies & automated CI/CD pipelines.",
+          },
+          {
+            tag: "DATA",
+            text: "Designed a high-performance anonymization engine for GDPR compliance.",
+          },
+          {
+            tag: "OPS",
+            text: "Administration and monitoring of a fleet of Linux servers.",
+          },
+        ],
       },
       {
-        role: "Fullstack web developer — projects & freelance work",
+        role: "Fullstack Developer",
         period: "2021 → 2023",
-      },
-    ],
-    logs: [
-      {
-        tag: "ARCHI",
-        text: "Refactored a monolith into decoupled components.",
-      },
-      {
-        tag: "PERF",
-        text: "Set up reverse proxies & automated CI/CD pipelines.",
-      },
-      {
-        tag: "DATA",
-        text: "Designed a high-performance anonymization engine for GDPR compliance.",
-      },
-      {
-        tag: "OPS",
-        text: "Administration and monitoring of a fleet of Linux servers.",
+        logs: [
+          {
+            tag: "FEAT",
+            text: "Built fullstack features across business web applications.",
+          },
+          {
+            tag: "UI",
+            text: "Integrated reactive interfaces and reusable components.",
+          },
+          {
+            tag: "API",
+            text: "Designed and consumed REST APIs, on both the front and back ends.",
+          },
+          {
+            tag: "DATA",
+            text: "Modeled and queried relational databases.",
+          },
+        ],
       },
     ],
   },

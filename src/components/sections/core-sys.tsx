@@ -2,7 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { SectionHeading } from "@/components/section-heading";
 import { TerminalWindow } from "@/components/terminal-window";
 import { DICTIONARIES } from "@/lib/dictionaries";
@@ -12,17 +12,32 @@ import { useLang } from "@/lib/i18n";
 gsap.registerPlugin(useGSAP);
 
 // TODO : compléter avec les vraies dates / entreprises.
-// Partie neutre des postes — rôles et périodes localisés dans le
+// Partie neutre des postes — rôles, périodes et logs localisés dans le
 // dictionnaire (parcours.services), alignés par index.
 const SERVICES = [
   { unit: "ethifinance.service", state: "running", current: true },
-  { unit: "fullstack.service", state: "exited", current: false },
+  { unit: "qivalio.service", state: "exited", current: false },
 ];
+
+// Poste affiché par défaut : celui « en cours » (running).
+const DEFAULT_SERVICE = Math.max(
+  SERVICES.findIndex((service) => service.current),
+  0,
+);
 
 export function CoreSys() {
   const sectionRef = useRef<HTMLElement>(null);
   const { lang } = useLang();
   const t = DICTIONARIES[lang];
+
+  // Poste sélectionné : pilote le contenu du terminal de droite.
+  const [selected, setSelected] = useState(DEFAULT_SERVICE);
+  const active = SERVICES[selected];
+  const activeLogs = t.parcours.services[selected].logs;
+  const terminalTitle = `~/${t.parcours.experiences} — tail -f ${active.unit.replace(
+    /\.service$/,
+    "",
+  )}.log`;
 
   useGSAP(
     (_, contextSafe) => {
@@ -91,6 +106,31 @@ export function CoreSys() {
     { scope: sectionRef },
   );
 
+  // Rejoue un stagger sur les logs à chaque changement de poste — mais pas
+  // au montage (l'entrée de section s'en charge déjà). On compare la valeur
+  // précédente pour ignorer le montage et le double-rendu StrictMode.
+  const prevSelected = useRef(selected);
+  useGSAP(
+    () => {
+      if (prevSelected.current === selected) return;
+      prevSelected.current = selected;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      gsap.fromTo(
+        gsap.utils.toArray<HTMLElement>("[data-log]"),
+        { autoAlpha: 0, x: -24 },
+        {
+          autoAlpha: 1,
+          x: 0,
+          duration: 0.4,
+          ease: "power3.out",
+          stagger: 0.08,
+        },
+      );
+    },
+    { scope: sectionRef, dependencies: [selected] },
+  );
+
   return (
     <section
       id="parcours"
@@ -108,52 +148,63 @@ export function CoreSys() {
             <p className="font-mono text-xs text-foreground/40">
               $ systemctl status --user
             </p>
-            {SERVICES.map((service, i) => (
-              <div key={service.unit} data-service>
-                <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
-                  <span
-                    className={`size-2 rounded-full ${
-                      service.current
-                        ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]"
-                        : "bg-foreground/25"
-                    }`}
-                  />
-                  <span className="text-foreground/60">{service.unit}</span>
-                  <span
-                    className={
-                      service.current
-                        ? "text-emerald-500"
-                        : "text-foreground/40"
-                    }
-                  >
-                    [{service.state}]
-                  </span>
-                </p>
-                <h3 className="mt-2 pl-5 font-medium leading-snug">
-                  {t.parcours.services[i].role}
-                </h3>
-                <p className="mt-1 pl-5 font-mono text-xs text-foreground/50">
-                  {t.parcours.services[i].period}
-                  {service.current && (
-                    <span className="text-emerald-500">
-                      {" "}
-                      · {t.parcours.permanent}
+            {SERVICES.map((service, i) => {
+              const isSelected = selected === i;
+              return (
+                <button
+                  key={service.unit}
+                  type="button"
+                  data-service
+                  onClick={() => setSelected(i)}
+                  aria-pressed={isSelected}
+                  className={`-mx-3 cursor-pointer rounded-lg border-l-2 px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-emerald-500/50 ${
+                    isSelected
+                      ? "border-emerald-500/60 bg-foreground/5"
+                      : "border-transparent hover:bg-foreground/3"
+                  }`}
+                >
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
+                    <span
+                      className={`size-2 rounded-full ${
+                        service.current
+                          ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]"
+                          : "bg-foreground/25"
+                      }`}
+                    />
+                    <span className="text-foreground/60">{service.unit}</span>
+                    <span
+                      className={
+                        service.current
+                          ? "text-emerald-500"
+                          : "text-foreground/40"
+                      }
+                    >
+                      [{service.state}]
                     </span>
-                  )}
-                </p>
-              </div>
-            ))}
+                  </p>
+                  <h3 className="mt-2 pl-5 font-medium leading-snug">
+                    {t.parcours.services[i].role}
+                  </h3>
+                  <p className="mt-1 pl-5 font-mono text-xs text-foreground/50">
+                    {t.parcours.services[i].period}
+                    {service.current && (
+                      <span className="text-emerald-500">
+                        {" "}
+                        · {t.parcours.permanent}
+                      </span>
+                    )}
+                  </p>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Journal d'impact */}
-          <TerminalWindow
-            data-log-terminal
-            title="~/core.sys — tail -f impact.log"
-          >
+          {/* Journal d'impact — reflète le poste sélectionné à gauche */}
+          <TerminalWindow data-log-terminal title={terminalTitle}>
             <ul>
-              {t.parcours.logs.map((log) => (
+              {activeLogs.map((log) => (
                 <li
-                  key={log.tag}
+                  key={`${selected}-${log.tag}`}
                   data-log
                   className="group/log flex gap-3 border-b border-foreground/5 px-4 py-3 transition-colors duration-200 last:border-0 hover:bg-foreground/4 sm:px-5 sm:py-3.5"
                 >
