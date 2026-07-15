@@ -157,7 +157,7 @@ export function CoreSys() {
                   data-service
                   onClick={() => setSelected(i)}
                   aria-pressed={isSelected}
-                  className={`-mx-3 cursor-pointer rounded-lg border-l-2 px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-emerald-500/50 ${
+                  className={`-mx-3 cursor-pointer border-l-2 px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-emerald-500/50 ${
                     isSelected
                       ? "border-emerald-500/60 bg-foreground/5"
                       : "border-transparent hover:bg-foreground/3"
